@@ -1,0 +1,10 @@
+# Fichiers Java compliés 
+*.class
+#  Dossiers de compliation 
+out/
+bin/
+# Fichiers temporaires 
+*.log
+.DS_Store
+# configuration locale de VS Code 
+.vscode/
