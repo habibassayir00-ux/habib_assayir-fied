@@ -1,4 +1,43 @@
 import java.util.List;
+/*État :(ville où je suis, villes déjà visitées, coût déjà payé)
+État initial:	aucune ville choisie
+Actions:	aller vers une ville non visitée (au début : choisir la ville de départ)
+Succession:	la nouvelle ville s'ajoute aux visitées, et on ajoute la distance au coût
+But	:toutes les villes sont visitées
+Coût	:distance euclidienne (0 pour choisir le départ)
+
+La modélisation est « constructive » : on construit le chemin ville par ville.
+
+Q2 : DFS
+
+Le DFS prend la première ville disponible à chaque fois. Sur les 48 villes, il trouve le chemin 1, 2, 3, …, 48 en 0,01 seconde, au coût 153 787. C'est un chemin valide, mais très mauvais : il est environ 5 fois plus long que les solutions optimales trouvées sur 30 villes.
+
+Q3 : A* (le principe)
+
+Pour chaque nœud, A* calcule f = g + h : 
+g : le coût déjà parcouru ;
+h : une estimation du coût restant. Ici, c'est le poids de l'arbre couvrant minimum des villes non visitées, calculé avec Kruskal.java. Le théorème de l'énoncé garantit que c'est une borne inférieure (on ne la surestime jamais).
+
+A* explore toujours le nœud qui a le plus petit f. Comme h ne surestime jamais, le premier chemin complet qu'il sort est optimal.  une mémoire des états : si on revient à un état avec un coût plus élevé, on l'ignore.
+___________\ A* /__________________
+private Static class Entry {
+	final Node node ;
+	final double f;
+	Entry (Node n, double f){
+		this.node=n;
+		this.f=f;
+	}
+	} 
+h(n)= g(n) + h(n) 
+
+Q4 : Branch-and-bound (le principe)
+
+On fait un DFS, mais on garde la meilleure solution connue (borne supérieure). Pour chaque branche :
+
+borne inférieure = g + MST des villes restantes ;
+si cette borne est ≥ meilleure solution connue, on coupe la branche, car elle ne peut pas être meilleure ;
+solution réalisable à chaque nœud : on termine le chemin en allant toujours à la ville non visitée la plus proche, ce qui peut améliorer la borne supérieure.
+ */
 
 public class Exercice {
     static void show(String name, RoadTripProblem p, Result r){
